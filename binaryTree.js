@@ -19,7 +19,7 @@ function buildTree(array, start, end) {
    return root;
 }
 
-function Tree(array) {
+export default function Tree(array) {
    const root = buildTree(array, 0, array.length - 1);
 
    return {
@@ -207,43 +207,3 @@ function Tree(array) {
       },
    };
 }
-
-const prettyPrint = (node, prefix = "", isLeft = true) => {
-   if (node === null) {
-      return;
-   }
-   if (node.right !== null) {
-      prettyPrint(node.right, `${prefix}${isLeft ? "│   " : "    "}`, false);
-   }
-   console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
-   if (node.left !== null) {
-      prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
-   }
-};
-
-let arr = [10, 20];
-// let arr = [20, 30, 40, 60, 70, 80];
-
-const myTree = Tree(arr);
-// console.log(myTree.insert(30));
-// console.log(myTree.insert(60));
-
-// console.log(myTree.delete(180));
-console.log(myTree.find(50));
-console.log(myTree.height(100));
-console.log(myTree.depth());
-console.log(myTree.isBalanced());
-// console.log(myTree.rebalance());
-console.log(myTree.root);
-// console.log(myTree.find(50));
-
-prettyPrint(myTree.root);
-
-const printNodeValue = node => {
-   console.log(`Processing node with value: ${node.data}`);
-};
-// console.log("Starting level-Order traversal:");
-// myTree.levelOrder(printNodeValue);
-// myTree.preOrder(printNodeValue);
-// myTree.inOrder(printNodeValue);
-// myTree.postOrder(printNodeValue);
