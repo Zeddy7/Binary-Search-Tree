@@ -100,12 +100,13 @@ function Tree(array) {
             return this.find(value, current.right);
          }
       },
+
       levelOrder(callback) {
          if (typeof callback !== "function") {
-            throw new Error("A callback function is required for levelOrder.");
+            throw new Error("A callback function is required");
          }
          let current = this.root;
-         if (current === null) return null;
+         if (!current) return null;
 
          let queue = [];
          queue.push(current);
@@ -117,38 +118,41 @@ function Tree(array) {
             if (newEntry.right) queue.push(newEntry.right);
          }
       },
+
       preOrder(callback, current = this.root) {
          if (typeof callback !== "function") {
-            throw new Error("A callback function is required for levelOrder.");
+            throw new Error("A callback function is required");
          }
+         if (!current) return null;
 
-         if (current === null) return null;
          callback(current);
          this.preOrder(callback, current.left);
          this.preOrder(callback, current.right);
       },
+
       inOrder(callback, current = this.root) {
          if (typeof callback !== "function") {
-            throw new Error("A callback function is required for levelOrder.");
+            throw new Error("A callback function is required");
          }
-
-         if (current === null) return null;
+         if (!current) return null;
 
          this.inOrder(callback, current.left);
          callback(current);
          this.inOrder(callback, current.right);
       },
+
       postOrder(callback, current = this.root) {
          if (typeof callback !== "function") {
-            throw new Error("A callback function is required for levelOrder.");
+            throw new Error("A callback function is required");
          }
 
-         if (current === null) return null;
+         if (!current) return null;
 
          this.postOrder(callback, current.left);
          this.postOrder(callback, current.right);
          callback(current);
       },
+
       height(value) {
          let target = this.find(value);
          if (!target) return null;
@@ -164,7 +168,6 @@ function Tree(array) {
 
       depth(value, current = this.root, count = 0) {
          if (!current) return null;
-         if (!value) return -1;
 
          if (current.data === value) {
             return count;
@@ -182,18 +185,12 @@ function Tree(array) {
             }
 
             const leftHeight = checkHeightAndBalance(node.left);
-            if (leftHeight === -1) {
-               return -1;
-            }
+            if (leftHeight === -1) return -1;
 
             const rightHeight = checkHeightAndBalance(node.right);
-            if (rightHeight === -1) {
-               return -1;
-            }
+            if (rightHeight === -1) return -1;
 
-            if (Math.abs(leftHeight - rightHeight) > 1) {
-               return -1; // Current node is unbalanced
-            }
+            if (Math.abs(leftHeight - rightHeight) > 1) return -1;
 
             return Math.max(leftHeight, rightHeight) + 1;
          };
@@ -203,7 +200,9 @@ function Tree(array) {
 
       rebalance() {
          let newArr = [];
-         this.inOrder(node => {newArr.push(node.data)});
+         this.inOrder(node => {
+            newArr.push(node.data);
+         });
          this.root = buildTree(newArr, 0, newArr.length - 1);
       },
    };
@@ -222,22 +221,19 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
    }
 };
 
-let arr = [10, 20, 30, 50, 70, 80, 90];
+let arr = [10, 20];
 // let arr = [20, 30, 40, 60, 70, 80];
 
 const myTree = Tree(arr);
-myTree.insert(35);
-myTree.insert(38);
-// myTree.insert(39)
-// console.log(myTree.insert(40));
-// console.log(myTree.insert(50));
+// console.log(myTree.insert(30));
 // console.log(myTree.insert(60));
+
 // console.log(myTree.delete(180));
 console.log(myTree.find(50));
 console.log(myTree.height(100));
-console.log(myTree.depth(100));
+console.log(myTree.depth());
 console.log(myTree.isBalanced());
-console.log(myTree.rebalance());
+// console.log(myTree.rebalance());
 console.log(myTree.root);
 // console.log(myTree.find(50));
 
